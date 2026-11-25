@@ -67,6 +67,7 @@ const revisions = [
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: Home },
   { name: "My Subjects", href: "/subjects", icon: BookOpen },
+  { name: "Materials", href: "/materials", icon: FileText },
   { name: "Notes", href: "/notes", icon: FileText },
   { name: "Flashcards", href: "/flashcards", icon: Layers3 },
   { name: "Quizzes", href: "/quizzes", icon: CheckCircle2 },
@@ -447,8 +448,9 @@ export default async function DashboardPage() {
         {/* Mobile bottom navigation */}
         <nav className="fixed bottom-0 left-0 right-0 z-10 flex justify-around border-t border-[#e8e4dc] bg-white px-2 py-3 lg:hidden">
           {[
-            { label: "Home", icon: Home, href: "/" },
+            { label: "Home", icon: Home, href: "/dashboard" },
             { label: "Subjects", icon: BookOpen, href: "/subjects" },
+            { label: "Materials", icon: FileText, href: "/materials" },
             { label: "Notes", icon: NotebookPen, href: "/notes" },
             {
               label: "Progress",
