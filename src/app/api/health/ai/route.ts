@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ai, AI_MODEL } from "@/lib/ai/client";
+import { getAIClient, AI_MODEL } from "@/lib/ai/client";
 
 export async function POST() {
   // This endpoint is only for local development.
@@ -11,7 +11,7 @@ export async function POST() {
   }
 
   try {
-    const response = await ai.models.generateContent({
+    const response = await  getAIClient().models.generateContent({
       model: AI_MODEL,
       contents:
         "Reply with exactly this sentence: StudySpark AI connection works.",

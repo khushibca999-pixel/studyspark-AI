@@ -19,8 +19,8 @@ export async function createClient() {
               cookieStore.set(name, value, options);
             });
           } catch {
-            // Cookie changes may not be permitted
-            // in every Server Component context.
+            // The Proxy handles session refresh.
+            // Server Components may not write cookies.
           }
         },
       },
