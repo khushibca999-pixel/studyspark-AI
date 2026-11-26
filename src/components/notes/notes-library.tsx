@@ -1,0 +1,283 @@
+
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import {
+  Plus,
+  Search,
+  FileText,
+  Trash2,
+  Pencil,
+  Eye,
+} from "lucide-react";
+
+type Note = {
+  id: string;
+  title: string;
+  content: string;
+  subject_id: string | null;
+  topic_id: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+type Props = {
+  notes: Note[];
+  subjects: { id: string; name: string }[];
+  topics: {
+    id: string;
+    name: string;
+    subject_id: string;
+  }[];
+};
+
+export default function NotesLibrary({
+  notes,
+  subjects,
+  topics,
+}: Props) {
+  const router = useRouter();
+
+  const [search, setSearch] = useState("");
+  const [subjectFilter, setSubjectFilter] = useState("");
+  const [topicFilter, setTopicFilter] = useState("");
+  const [sort, setSort] = useState("newest");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const subjectNames = useMemo(
+    () => new Map(subjects.map((s) => [s.id, s.name])),
+    [subjects]
+  );
+
+  const topicNames = useMemo(
+    () => new Map(topics.map((t) => [t.id, t.name])),
+    [topics]
+  );
+
+  const filteredTopics = topics.filter(
+    (topic) => !subjectFilter || topic.subject_id === subjectFilter
+  );
+
+  const filteredNotes = useMemo(() => {
+    const term = search.trim().toLowerCase();
+
+    return notes
+      .filter((note) => {
+        const matchesSearch =
+          !term ||
+          note.title.toLowerCase().includes(term) ||
+          note.content.toLowerCase().includes(term);
+
+        const matchesSubject =
+          !subjectFilter || note.subject_id === subjectFilter;
+
+        const matchesTopic =
+          !topicFilter || note.topic_id === topicFilter;
+
+        return matchesSearch && matchesSubject && matchesTopic;
+      })
+      .sort((a, b) => {
+        const difference =
+          new Date(a.updated_at).getTime() -
+          new Date(b.updated_at).getTime();
+
+        return sort === "oldest" ? difference : -difference;
+      });
+  }, [notes, search, subjectFilter, topicFilter, sort]);
+
+  async function deleteNote(noteId: string) {
+    const confirmed = window.confirm(
+      "Are you sure you want to permanently delete this note?"
+    );
+
+    if (!confirmed) return;
+
+    setDeletingId(noteId);
+
+    try {
+      const response = await fetch(`/api/notes/${noteId}`, {
+        method: "DELETE",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to delete note.");
+      }
+
+      toast.success("Note deleted successfully.");
+      router.refresh();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Delete failed."
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <p className="text-sm text-slate-500">
+            {filteredNotes.length} matching notes
+          </p>
+        </div>
+
+        <Link
+          href="/notes/new"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7754c8] px-5 py-3 text-sm font-semibold text-white hover:bg-[#6744b7]"
+        >
+          <Plus size={18} />
+          Create note
+        </Link>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative sm:col-span-2">
+          <Search
+            size={18}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+          />
+
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search title or content..."
+            className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm"
+          />
+        </div>
+
+        <select
+          value={subjectFilter}
+          onChange={(e) => {
+            setSubjectFilter(e.target.value);
+            setTopicFilter("");
+          }}
+          className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm"
+        >
+          <option value="">All subjects</option>
+          {subjects.map((subject) => (
+            <option key={subject.id} value={subject.id}>
+              {subject.name}
+            </option>
+          ))}
+        </select>
+
+        <select
+          value={topicFilter}
+          onChange={(e) => setTopicFilter(e.target.value)}
+          className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm"
+        >
+          <option value="">All topics</option>
+          {filteredTopics.map((topic) => (
+            <option key={topic.id} value={topic.id}>
+              {topic.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="flex justify-end">
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+          aria-label="Sort notes"
+        >
+          <option value="newest">Recently updated</option>
+          <option value="oldest">Oldest updated</option>
+        </select>
+      </div>
+
+      {filteredNotes.length > 0 ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredNotes.map((note) => (
+            <article
+              key={note.id}
+              className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
+                  <FileText size={20} />
+                </div>
+
+                <span className="text-xs text-slate-400">
+                  {new Date(note.updated_at).toLocaleDateString()}
+                </span>
+              </div>
+
+              <h3 className="mt-4 break-words font-bold text-[#202b46]">
+                {note.title}
+              </h3>
+
+              <p className="mt-2 line-clamp-3 min-h-[4rem] whitespace-pre-wrap break-words text-sm leading-6 text-slate-500">
+                {note.content}
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {note.subject_id && (
+                  <span className="rounded-full bg-violet-50 px-3 py-1 text-xs text-violet-700">
+                    {subjectNames.get(note.subject_id) || "Subject"}
+                  </span>
+                )}
+
+                {note.topic_id && (
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
+                    {topicNames.get(note.topic_id) || "Topic"}
+                  </span>
+                )}
+              </div>
+
+              <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+                <Link
+                  href={`/notes/${note.id}`}
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-violet-700"
+                >
+                  <Eye size={16} />
+                  Open
+                </Link>
+
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/notes/${note.id}/edit`}
+                    aria-label="Edit note"
+                    className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                  >
+                    <Pencil size={16} />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => deleteNote(note.id)}
+                    disabled={deletingId === note.id}
+                    aria-label="Delete note"
+                    className="rounded-lg p-2 text-red-500 hover:bg-red-50 disabled:opacity-50"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-14 text-center">
+          <FileText className="mx-auto text-violet-500" size={34} />
+
+          <h3 className="mt-4 font-bold text-[#202b46]">
+            No notes found
+          </h3>
+
+          <p className="mt-2 text-sm text-slate-500">
+            Try another search or create your first study note.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
