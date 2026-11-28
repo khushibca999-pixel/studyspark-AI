@@ -5,16 +5,15 @@ import { createClient } from "@/lib/supabase/server";
 import { logoutAction } from "@/app/auth/actions";
 
 import {
+  DesktopNavigation,
+  MobileNavigation,
+} from "@/components/dashboard/dashboard-navigation";
+
+import {
   BookOpen,
   Brain,
-  ChartNoAxesColumnIncreasing,
-  CheckCircle2,
   ChevronRight,
   Clock3,
-  FileText,
-  Home,
-  Layers3,
-  NotebookPen,
   LogOut,
   Play,
   Search,
@@ -64,19 +63,6 @@ const revisions = [
   { name: "English Vocabulary", subject: "English" },
 ];
 
-const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: Home },
-  { name: "My Subjects", href: "/subjects", icon: BookOpen },
-  { name: "Materials", href: "/materials", icon: FileText },
-  { name: "Notes", href: "/notes", icon: FileText },
-  { name: "Flashcards", href: "/flashcards", icon: Layers3 },
-  { name: "Quizzes", href: "/quizzes", icon: CheckCircle2 },
-  {
-    name: "Progress",
-    href: "/progress",
-    icon: ChartNoAxesColumnIncreasing,
-  },
-];
 
 function Sidebar() {
   return (
@@ -97,24 +83,9 @@ function Sidebar() {
       </p>
 
       <nav className="space-y-2">
-        {navigation.map((item, index) => {
-          const Icon = item.icon;
 
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
-                index === 0
-                  ? "bg-[#7754c8] text-white"
-                  : "text-slate-300 hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              <Icon size={19} />
-              {item.name}
-            </Link>
-          );
-        })}
+        <DesktopNavigation />
+
       </nav>
 
       <div className="mt-auto space-y-2 border-t border-white/15 pt-5">
@@ -446,31 +417,9 @@ export default async function DashboardPage() {
         </section>
 
         {/* Mobile bottom navigation */}
-        <nav className="fixed bottom-0 left-0 right-0 z-10 flex justify-around border-t border-[#e8e4dc] bg-white px-2 py-3 lg:hidden">
-          {[
-            { label: "Home", icon: Home, href: "/dashboard" },
-            { label: "Subjects", icon: BookOpen, href: "/subjects" },
-            { label: "Materials", icon: FileText, href: "/materials" },
-            { label: "Notes", icon: NotebookPen, href: "/notes" },
-            {
-              label: "Progress",
-              icon: ChartNoAxesColumnIncreasing,
-              href: "/progress",
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="flex flex-col items-center gap-1 text-xs text-[#7754c8]"
-              >
-                <Icon size={20} />
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="fixed bottom-0 left-0 right-0 z-10 grid grid-cols-6 border-t border-[#e8e4dc] bg-white px-1 py-3 lg:hidden">
+          {/* Mobile bottom navigation */}
+          <MobileNavigation />
         </nav>
 
         <div className="h-20 lg:hidden" />

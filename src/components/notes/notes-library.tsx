@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   Plus,
   Search,
@@ -137,6 +139,7 @@ export default function NotesLibrary({
         </Link>
       </div>
 
+      {/* Search and filters */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative sm:col-span-2">
           <Search
@@ -182,6 +185,7 @@ export default function NotesLibrary({
         </select>
       </div>
 
+      {/* Sorting */}
       <div className="flex justify-end">
         <select
           value={sort}
@@ -194,6 +198,7 @@ export default function NotesLibrary({
         </select>
       </div>
 
+      {/* Notes grid */}
       {filteredNotes.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredNotes.map((note) => (
@@ -207,7 +212,7 @@ export default function NotesLibrary({
                 </div>
 
                 <span className="text-xs text-slate-400">
-                  {new Date(note.updated_at).toLocaleDateString()}
+                  {new Date(note.updated_at).toLocaleDateString("en-IN")}
                 </span>
               </div>
 
@@ -215,10 +220,35 @@ export default function NotesLibrary({
                 {note.title}
               </h3>
 
-              <p className="mt-2 line-clamp-3 min-h-[4rem] whitespace-pre-wrap break-words text-sm leading-6 text-slate-500">
-                {note.content}
-              </p>
+              {/* Render Markdown preview */}
+              <div
+                className="
+                  mt-2 max-h-32 min-h-16 overflow-hidden break-words
+                  text-sm leading-6 text-slate-500
+                  [&_h1]:mb-1 [&_h1]:mt-2 [&_h1]:text-base [&_h1]:font-bold [&_h1]:text-[#202b46]
+                  [&_h2]:mb-1 [&_h2]:mt-2 [&_h2]:text-sm [&_h2]:font-bold [&_h2]:text-violet-800
+                  [&_h3]:mb-1 [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-[#202b46]
+                  [&_p]:my-1
+                  [&_strong]:font-semibold [&_strong]:text-[#202b46]
+                  [&_ul]:my-1 [&_ul]:list-disc [&_ul]:pl-5
+                  [&_ol]:my-1 [&_ol]:list-decimal [&_ol]:pl-5
+                  [&_li]:my-0.5
+                  [&_blockquote]:border-l-2 [&_blockquote]:border-violet-300 [&_blockquote]:pl-2
+                  [&_hr]:my-2 [&_hr]:border-slate-200
+                  [&_table]:my-2 [&_table]:text-xs
+                  [&_th]:border [&_th]:border-slate-200 [&_th]:bg-violet-50 [&_th]:p-1
+                  [&_td]:border [&_td]:border-slate-200 [&_td]:p-1
+                  [&_pre]:my-2 [&_pre]:overflow-hidden [&_pre]:rounded-lg [&_pre]:bg-slate-100 [&_pre]:p-2
+                  [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:text-xs [&_code]:text-violet-800
+                  [&_pre_code]:bg-transparent
+                "
+              >
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {note.content}
+                </ReactMarkdown>
+              </div>
 
+              {/* Subject and topic */}
               <div className="mt-4 flex flex-wrap gap-2">
                 {note.subject_id && (
                   <span className="rounded-full bg-violet-50 px-3 py-1 text-xs text-violet-700">
@@ -233,6 +263,7 @@ export default function NotesLibrary({
                 )}
               </div>
 
+              {/* Actions */}
               <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
                 <Link
                   href={`/notes/${note.id}`}

@@ -13,11 +13,9 @@ export const materialTextSchema = z
   .max(500000, "Text is too long. Maximum 500,000 characters.");
 
 export const materialSubjectSchema = z
-  .string()
   .uuid("Please select a valid subject.");
 
 export const materialTopicSchema = z
-  .string()
   .uuid("Please select a valid topic.")
   .or(z.literal(""));
 
