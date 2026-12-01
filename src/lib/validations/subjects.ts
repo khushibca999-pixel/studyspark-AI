@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const subjectColors = [
+  "#762b3d",
+  "#c66a7d",
   "#7754c8",
   "#26845a",
   "#d97706",

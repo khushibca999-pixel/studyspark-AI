@@ -177,7 +177,7 @@ export async function deleteSubjectAction(formData: FormData) {
 
   redirect(
     "/subjects?success=" +
-      encodeURIComponent("Subject and its topics deleted successfully.")
+      encodeURIComponent("Subject deleted successfully.")
   );
 }
 

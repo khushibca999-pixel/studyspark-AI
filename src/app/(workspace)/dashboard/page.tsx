@@ -42,7 +42,7 @@
  * DEPENDENCIES:
  * - Supabase authentication
  * - profiles, subjects, topics, materials, notes tables
- * - DesktopNavigation and MobileNavigation
+ * - Shared workspace layout and navigation
  *
  * CURRENT WORK:
  * First functional dashboard redesign.
@@ -56,17 +56,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { logoutAction } from "@/app/auth/actions";
-
-import {
-  DesktopNavigation,
-  MobileNavigation,
-} from "@/components/dashboard/dashboard-navigation";
-
 import {
   Sparkles,
-  Settings,
-  LogOut,
   BookOpen,
   FileText,
   NotebookPen,
@@ -75,53 +66,6 @@ import {
   Plus,
   GraduationCap,
 } from "lucide-react";
-
-function Sidebar() {
-  return (
-    <aside className="hidden min-h-screen w-[248px] shrink-0 flex-col border-r border-border bg-surface px-5 py-6 lg:flex">
-      <Link href="/dashboard" className="mb-10 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white">
-          <Sparkles size={21} />
-        </div>
-
-        <div>
-          <h1 className="text-base font-bold tracking-tight">
-            StudySpark AI
-          </h1>
-          <p className="text-xs text-text-muted">
-            Your learning space
-          </p>
-        </div>
-      </Link>
-
-      <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-        Workspace
-      </p>
-
-      <DesktopNavigation />
-
-      <div className="mt-auto space-y-1 border-t border-border pt-5">
-        <Link
-          href="/settings"
-          className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-text-secondary transition hover:bg-surface-secondary hover:text-foreground"
-        >
-          <Settings size={19} />
-          Settings
-        </Link>
-
-        <form action={logoutAction}>
-          <button
-            type="submit"
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-text-secondary transition hover:bg-danger-soft hover:text-danger"
-          >
-            <LogOut size={19} />
-            Log out
-          </button>
-        </form>
-      </div>
-    </aside>
-  );
-}
 
 function StatItem({
   label,
@@ -160,13 +104,7 @@ export default async function DashboardPage() {
   }
 
   // Fetch the profile and the student's learning records.
-  const [
-    { data: profile },
-    { data: subjectsData },
-    { data: topicsData },
-    { data: materialsData },
-    { data: notesData },
-  ] = await Promise.all([
+  const [profileResult, subjectsResult, topicsResult, materialsResult, notesResult] = await Promise.all([
     supabase
       .from("profiles")
       .select("display_name")
@@ -195,6 +133,33 @@ export default async function DashboardPage() {
       .eq("user_id", userId),
   ]);
 
+  const queryError =
+    profileResult.error ||
+    subjectsResult.error ||
+    topicsResult.error ||
+    materialsResult.error ||
+    notesResult.error;
+
+  if (queryError) {
+    console.error("Dashboard data query failed:", queryError.message);
+    return (
+      <main className="min-h-screen bg-background px-4 py-8 sm:px-6 lg:px-10">
+        <section role="alert" className="mx-auto max-w-3xl rounded-2xl border border-danger/20 bg-surface p-6">
+          <h1 className="text-xl font-bold text-foreground">Unable to load your dashboard</h1>
+          <p className="mt-2 text-sm text-text-secondary">
+            Your learning data could not be retrieved. Please refresh the page to try again.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  const profile = profileResult.data;
+  const subjectsData = subjectsResult.data;
+  const topicsData = topicsResult.data;
+  const materialsData = materialsResult.data;
+  const notesData = notesResult.data;
+
   const displayName = profile?.display_name || "Student";
 
   const subjects = subjectsData ?? [];
@@ -210,11 +175,8 @@ export default async function DashboardPage() {
   }).format(new Date());
 
   return (
-    <div className="min-h-screen bg-background lg:flex">
-      <Sidebar />
-
-      <main className="min-w-0 flex-1">
-        <div className="mx-auto max-w-[1440px] px-4 py-6 pb-28 sm:px-6 lg:px-10 lg:py-9">
+    <main className="min-h-screen bg-background">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 pb-8 sm:px-6 lg:px-10 lg:py-9">
           {/* Page heading */}
           <header className="mb-8">
             <p className="text-sm text-text-secondary">{today}</p>
@@ -230,13 +192,6 @@ export default async function DashboardPage() {
                 </p>
               </div>
 
-              <Link
-                href="/settings"
-                aria-label="Open settings"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-text-secondary hover:text-brand"
-              >
-                <Settings size={19} />
-              </Link>
             </div>
           </header>
 
@@ -456,7 +411,7 @@ export default async function DashboardPage() {
                 </h3>
 
                 <p className="mx-auto mt-2 max-w-sm text-xs leading-5 text-text-secondary">
-                  You haven't added any subjects yet. Create your first
+                  You have not added any subjects yet. Create your first
                   subject to organize topics, materials and notes.
                 </p>
 
@@ -475,9 +430,6 @@ export default async function DashboardPage() {
             StudySpark AI · Your personal study workspace
           </footer>
         </div>
-      </main>
-
-      <MobileNavigation />
-    </div>
+    </main>
   );
 }
