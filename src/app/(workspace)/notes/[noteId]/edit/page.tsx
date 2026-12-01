@@ -68,7 +68,7 @@ export default async function EditNotePage({ params }: Props) {
   }
 
   return (
-    <main className="min-h-screen bg-[#faf7f0] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-3xl space-y-6">
 
         <Link
@@ -84,7 +84,7 @@ export default async function EditNotePage({ params }: Props) {
             STUDY WORKSPACE
           </p>
 
-          <h1 className="mt-2 text-3xl font-bold text-[#202b46]">
+          <h1 className="mt-2 text-3xl font-bold text-foreground">
             Edit note
           </h1>
 

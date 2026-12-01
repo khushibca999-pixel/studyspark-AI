@@ -44,7 +44,7 @@ export default async function NewNotePage() {
 
   if (subjectsError || topicsError || materialsError) {
     return (
-      <main className="min-h-screen bg-[#faf7f0] p-6">
+      <main className="min-h-screen bg-[#FAF8F5] p-6">
         <p className="mx-auto max-w-3xl rounded-xl bg-red-50 p-4 text-red-700">
           Unable to load the note form data. Please refresh and try again.
         </p>
@@ -53,7 +53,7 @@ export default async function NewNotePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#faf7f0] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-3xl space-y-6">
 
         <Link
@@ -69,7 +69,7 @@ export default async function NewNotePage() {
             STUDY WORKSPACE
           </p>
 
-          <h1 className="mt-2 text-3xl font-bold text-[#202b46]">
+          <h1 className="mt-2 text-3xl font-bold text-foreground">
             Create a note
           </h1>
 

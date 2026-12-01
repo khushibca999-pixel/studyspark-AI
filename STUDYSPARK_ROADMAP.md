@@ -36,3 +36,7 @@ Automated checks: ESLint passed; TypeScript passed using a temporary config that
 ## Deferred
 
 Quizzes, revision, planner, progress tracking, study sessions, and schema/policy changes are outside Milestone 1 and remain unimplemented here.
+
+## Visual Refresh — Balanced Crimson
+
+Shared design tokens and presentation were refreshed across existing dashboard, learning, materials, notes, AI explanation, and authentication screens. This is a visual update only; feature behavior remains subject to normal browser verification. ESLint, TypeScript, and `git diff --check` passed. `next build` compiled but could not start its TypeScript worker in this Windows environment (`spawn EPERM`). The AI Explanation screen currently accepts pasted text; a PDF upload control is not present in the existing implementation and was not added as part of this UI-only refresh.

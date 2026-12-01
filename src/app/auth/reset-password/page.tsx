@@ -14,14 +14,14 @@ export default async function ResetPasswordPage({
   const params = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#faf7f0] px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 py-10">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
 
         <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
           <span className="text-xl">🔑</span>
         </div>
 
-        <h1 className="text-2xl font-bold text-[#202b46]">
+        <h1 className="text-2xl font-bold text-foreground">
           Create a new password
         </h1>
 
@@ -75,7 +75,7 @@ export default async function ResetPasswordPage({
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-[#7754c8] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#6744b7]"
+            className="w-full rounded-xl bg-[#762B3D] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#622132]"
           >
             Update password
           </button>

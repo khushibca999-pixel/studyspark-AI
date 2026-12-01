@@ -123,16 +123,10 @@ export default function NotesLibrary({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <p className="text-sm text-slate-500">
-            {filteredNotes.length} matching notes
-          </p>
-        </div>
-
+      <div className="flex justify-end">
         <Link
           href="/notes/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7754c8] px-5 py-3 text-sm font-semibold text-white hover:bg-[#6744b7]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#762B3D] px-5 py-3 text-sm font-semibold text-white hover:bg-[#622132]"
         >
           <Plus size={18} />
           Create note
@@ -140,71 +134,86 @@ export default function NotesLibrary({
       </div>
 
       {/* Search and filters */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="relative sm:col-span-2">
-          <Search
-            size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search title or content..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm"
-          />
+      <section className="rounded-2xl border border-[#DCA2AE] bg-brand-soft/60 p-4 shadow-sm sm:p-5">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-foreground">Find a note</h2>
+            <p className="mt-1 text-sm text-text-secondary">
+              Search titles or content, then narrow by subject or topic.
+            </p>
+          </div>
+          <p className="text-sm font-medium text-brand" aria-live="polite">
+            {filteredNotes.length} matching notes
+          </p>
         </div>
 
-        <select
-          value={subjectFilter}
-          onChange={(e) => {
-            setSubjectFilter(e.target.value);
-            setTopicFilter("");
-          }}
-          className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm"
-        >
-          <option value="">All subjects</option>
-          {subjects.map((subject) => (
-            <option key={subject.id} value={subject.id}>
-              {subject.name}
-            </option>
-          ))}
-        </select>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative sm:col-span-2">
+            <Search
+              size={18}
+              aria-hidden="true"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            />
 
-        <select
-          value={topicFilter}
-          onChange={(e) => setTopicFilter(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm"
-        >
-          <option value="">All topics</option>
-          {filteredTopics.map((topic) => (
-            <option key={topic.id} value={topic.id}>
-              {topic.name}
-            </option>
-          ))}
-        </select>
-      </div>
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search title or content..."
+              className="min-h-11 w-full rounded-xl border border-[#DCA2AE] bg-white py-3 pl-10 pr-4 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
+            />
+          </div>
 
-      {/* Sorting */}
-      <div className="flex justify-end">
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
-          aria-label="Sort notes"
-        >
-          <option value="newest">Recently updated</option>
-          <option value="oldest">Oldest updated</option>
-        </select>
-      </div>
+          <select
+            value={subjectFilter}
+            onChange={(e) => {
+              setSubjectFilter(e.target.value);
+              setTopicFilter("");
+            }}
+            className="min-h-11 rounded-xl border border-[#DCA2AE] bg-white px-3 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
+          >
+            <option value="">All subjects</option>
+            {subjects.map((subject) => (
+              <option key={subject.id} value={subject.id}>
+                {subject.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={topicFilter}
+            onChange={(e) => setTopicFilter(e.target.value)}
+            className="min-h-11 rounded-xl border border-[#DCA2AE] bg-white px-3 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
+          >
+            <option value="">All topics</option>
+            {filteredTopics.map((topic) => (
+              <option key={topic.id} value={topic.id}>
+                {topic.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Sorting */}
+        <div className="mt-3 flex justify-end">
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="min-h-10 rounded-lg border border-[#DCA2AE] bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
+            aria-label="Sort notes"
+          >
+            <option value="newest">Recently updated</option>
+            <option value="oldest">Oldest updated</option>
+          </select>
+        </div>
+      </section>
 
       {/* Notes grid */}
       {filteredNotes.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {filteredNotes.map((note) => (
             <article
               key={note.id}
-              className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="flex min-w-0 flex-col rounded-2xl border border-[#E7D4DA] bg-white p-5 shadow-sm transition hover:border-[#DCA2AE] hover:shadow-md"
             >
               <div className="flex items-center justify-between">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
@@ -216,7 +225,7 @@ export default function NotesLibrary({
                 </span>
               </div>
 
-              <h3 className="mt-4 break-words font-bold text-[#202b46]">
+              <h3 className="mt-4 break-words font-bold text-foreground">
                 {note.title}
               </h3>
 
@@ -225,11 +234,11 @@ export default function NotesLibrary({
                 className="
                   mt-2 max-h-32 min-h-16 overflow-hidden break-words
                   text-sm leading-6 text-slate-500
-                  [&_h1]:mb-1 [&_h1]:mt-2 [&_h1]:text-base [&_h1]:font-bold [&_h1]:text-[#202b46]
+                  [&_h1]:mb-1 [&_h1]:mt-2 [&_h1]:text-base [&_h1]:font-bold [&_h1]:text-foreground
                   [&_h2]:mb-1 [&_h2]:mt-2 [&_h2]:text-sm [&_h2]:font-bold [&_h2]:text-violet-800
-                  [&_h3]:mb-1 [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-[#202b46]
+                  [&_h3]:mb-1 [&_h3]:mt-2 [&_h3]:font-semibold [&_h3]:text-foreground
                   [&_p]:my-1
-                  [&_strong]:font-semibold [&_strong]:text-[#202b46]
+                  [&_strong]:font-semibold [&_strong]:text-foreground
                   [&_ul]:my-1 [&_ul]:list-disc [&_ul]:pl-5
                   [&_ol]:my-1 [&_ol]:list-decimal [&_ol]:pl-5
                   [&_li]:my-0.5
@@ -300,7 +309,7 @@ export default function NotesLibrary({
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-14 text-center">
           <FileText className="mx-auto text-violet-500" size={34} />
 
-          <h3 className="mt-4 font-bold text-[#202b46]">
+          <h3 className="mt-4 font-bold text-foreground">
             No notes found
           </h3>
 

@@ -122,7 +122,7 @@ export default function MaterialForm({
     <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
 
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-[#202b46]">
+        <h2 className="text-xl font-bold text-foreground">
           Add study material
         </h2>
 
@@ -396,7 +396,7 @@ export default function MaterialForm({
         <button
           type="submit"
           disabled={loading || subjects.length === 0}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#7754c8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6744b7] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#762B3D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#622132] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>

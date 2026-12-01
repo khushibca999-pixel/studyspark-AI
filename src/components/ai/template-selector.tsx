@@ -122,8 +122,8 @@ export function TemplateSelector({
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-[#202b46]">
-          Explanation style
+        <h2 className="text-lg font-semibold text-foreground">
+          Explanation Style
         </h2>
         <p className="mt-1 text-sm text-gray-500">
           Decide how AI should organize and explain your material.
@@ -141,11 +141,11 @@ export function TemplateSelector({
             }}
             className={`rounded-xl border p-4 text-left transition ${
               mode === item.value
-                ? "border-[#7754c8] bg-[#ede5fa]"
-                : "border-[#e8e4dc] bg-white hover:border-[#b9a5e4]"
+                ? "border-[#762B3D] bg-[#FCE9ED]"
+                : "border-[#E7D4DA] bg-white hover:border-[#DCA2AE]"
             }`}
           >
-            <span className="block font-semibold text-[#202b46]">
+            <span className="block font-semibold text-foreground">
               {item.label}
             </span>
             <span className="mt-1 block text-sm text-gray-500">
@@ -162,7 +162,7 @@ export function TemplateSelector({
       {!loading && mode === "preset" && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-medium text-[#202b46]">
+            <h3 className="font-medium text-foreground">
               Choose preset templates
             </h3>
             <span className="text-xs text-gray-500">
@@ -186,15 +186,15 @@ export function TemplateSelector({
                     onClick={() => togglePreset(template.id)}
                     className={`rounded-lg border p-3 text-left ${
                       selected
-                        ? "border-[#7754c8] bg-[#ede5fa]"
-                        : "border-[#e8e4dc] bg-white"
+                        ? "border-[#762B3D] bg-[#FCE9ED]"
+                        : "border-[#E7D4DA] bg-white"
                     }`}
                   >
                     <span className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-[#202b46]">
+                      <span className="font-medium text-foreground">
                         {template.name}
                       </span>
-                      <span className="text-xs text-[#7754c8]">
+                      <span className="text-xs text-[#762B3D]">
                         {selected ? "Selected" : "Select"}
                       </span>
                     </span>
@@ -216,7 +216,7 @@ export function TemplateSelector({
         <div className="space-y-2">
           <label
             htmlFor="custom-template"
-            className="text-sm font-medium text-[#202b46]"
+            className="text-sm font-medium text-foreground"
           >
             Select your custom template
           </label>
@@ -227,7 +227,7 @@ export function TemplateSelector({
             onChange={(event) =>
               onCustomTemplateIdChange(event.target.value || null)
             }
-            className="w-full rounded-xl border border-[#e8e4dc] bg-white p-3 text-sm text-[#202b46] outline-none focus:border-[#7754c8]"
+            className="w-full rounded-xl border border-[#E7D4DA] bg-white p-3 text-sm text-foreground outline-none focus:border-[#762B3D]"
           >
             <option value="">Choose a template</option>
             {customTemplates.map((template) => (

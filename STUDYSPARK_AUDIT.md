@@ -45,3 +45,7 @@ The direct project `tsc` command still sees stale `.next/dev/types/validator.ts`
 - Dashboard query errors now produce an error state; actual Supabase query success still needs runtime verification.
 - Existing materials, notes, and AI screens retain their prior page-level styling. This milestone aligned the shell and subject/topic screens without redesigning those feature screens.
 - Source contains empty directories for some deferred feature areas; no routes or functionality were added for quizzes, revision, planner, progress, or flashcards in this milestone.
+
+## Subsequent Visual Refresh
+
+The balanced crimson presentation was applied to existing screens and shared styling after the Milestone 1 implementation. Existing form state, handlers, API behavior, Supabase operations, authentication flow, and validation were preserved by the visual update. ESLint, `npx tsc --noEmit`, and `git diff --check` passed. The optimized production build compiled but its TypeScript worker failed to start with `spawn EPERM`; this is not a verified production build. Browser/responsive and live data behavior still require manual verification. The existing AI Explanation form has a pasted-material textarea but no PDF upload control; none was introduced in this UI-only update.

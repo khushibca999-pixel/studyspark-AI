@@ -77,7 +77,7 @@ function StatItem({
   icon: typeof BookOpen;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4">
+    <div className="flex items-center gap-3 rounded-xl border border-[#E7D4DA] bg-surface p-4 shadow-sm">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
         <Icon size={19} />
       </div>
@@ -196,7 +196,7 @@ export default async function DashboardPage() {
           </header>
 
           {/* Welcome section */}
-          <section className="mb-8 overflow-hidden rounded-2xl border border-[#ead5da] bg-brand-soft p-5 sm:p-7">
+          <section className="mb-8 overflow-hidden rounded-2xl border border-[#DCA2AE] bg-brand-soft/70 p-5 shadow-sm sm:p-7">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
               <div className="max-w-xl">
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-brand">
@@ -273,7 +273,7 @@ export default async function DashboardPage() {
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <Link
                 href="/subjects"
-                className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition hover:border-brand/40 hover:shadow-sm"
+                className="group flex items-center justify-between rounded-xl border border-[#E7D4DA] bg-surface p-4 shadow-sm transition hover:border-brand/50 hover:shadow-md"
               >
                 <div className="flex items-center gap-3">
                   <div className="rounded-xl bg-brand-soft p-3 text-brand">
@@ -291,7 +291,7 @@ export default async function DashboardPage() {
 
               <Link
                 href="/materials"
-                className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition hover:border-brand/40 hover:shadow-sm"
+                className="group flex items-center justify-between rounded-xl border border-[#E7D4DA] bg-surface p-4 shadow-sm transition hover:border-brand/50 hover:shadow-md"
               >
                 <div className="flex items-center gap-3">
                   <div className="rounded-xl bg-brand-soft p-3 text-brand">
@@ -309,7 +309,7 @@ export default async function DashboardPage() {
 
               <Link
                 href="/notes"
-                className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition hover:border-brand/40 hover:shadow-sm"
+                className="group flex items-center justify-between rounded-xl border border-[#E7D4DA] bg-surface p-4 shadow-sm transition hover:border-brand/50 hover:shadow-md"
               >
                 <div className="flex items-center gap-3">
                   <div className="rounded-xl bg-brand-soft p-3 text-brand">
@@ -327,7 +327,7 @@ export default async function DashboardPage() {
 
               <Link
                 href="/ai/explain"
-                className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition hover:border-brand/40 hover:shadow-sm"
+                className="group flex items-center justify-between rounded-xl border border-[#E7D4DA] bg-surface p-4 shadow-sm transition hover:border-brand/50 hover:shadow-md"
               >
                 <div className="flex items-center gap-3">
                   <div className="rounded-xl bg-brand-soft p-3 text-brand">
@@ -346,7 +346,7 @@ export default async function DashboardPage() {
           </section>
 
           {/* Actual subjects */}
-          <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <section className="rounded-2xl border border-[#E7D4DA] bg-surface p-5 shadow-sm sm:p-6">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-bold">My subjects</h2>

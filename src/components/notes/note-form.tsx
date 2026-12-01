@@ -113,7 +113,7 @@ export default function NoteForm({
       <div>
         <label
           htmlFor="note-title"
-          className="mb-2 block text-sm font-semibold text-[#202b46]"
+          className="mb-2 block text-sm font-semibold text-foreground"
         >
           Note title
         </label>
@@ -134,7 +134,7 @@ export default function NoteForm({
         <div>
           <label
             htmlFor="note-subject"
-            className="mb-2 block text-sm font-semibold text-[#202b46]"
+            className="mb-2 block text-sm font-semibold text-foreground"
           >
             Subject (optional)
           </label>
@@ -161,7 +161,7 @@ export default function NoteForm({
         <div>
           <label
             htmlFor="note-topic"
-            className="mb-2 block text-sm font-semibold text-[#202b46]"
+            className="mb-2 block text-sm font-semibold text-foreground"
           >
             Topic (optional)
           </label>
@@ -187,7 +187,7 @@ export default function NoteForm({
       <div>
         <label
           htmlFor="note-material"
-          className="mb-2 block text-sm font-semibold text-[#202b46]"
+          className="mb-2 block text-sm font-semibold text-foreground"
         >
           Link study material (optional)
         </label>
@@ -212,7 +212,7 @@ export default function NoteForm({
         <div className="mb-2 flex items-center justify-between">
           <label
             htmlFor="note-content"
-            className="text-sm font-semibold text-[#202b46]"
+            className="text-sm font-semibold text-foreground"
           >
             Note content
           </label>
@@ -248,7 +248,7 @@ export default function NoteForm({
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7754c8] px-6 py-3 text-sm font-semibold text-white hover:bg-[#6744b7] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#762B3D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#622132] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save size={17} />
           {saving

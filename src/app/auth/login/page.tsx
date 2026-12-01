@@ -16,13 +16,13 @@ export default async function LoginPage({ searchParams }: Props) {
   const params = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#faf7f0] p-4">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#e8e4dc] bg-white shadow-sm md:grid-cols-2">
+    <main className="flex min-h-screen items-center justify-center bg-[#FAF8F5] p-4">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#E7D4DA] bg-white shadow-sm md:grid-cols-2">
 
         {/* Left side */}
-        <section className="hidden flex-col justify-between bg-[#202b46] p-10 text-white md:flex">
+        <section className="hidden flex-col justify-between bg-brand p-10 text-white md:flex">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#7754c8] p-3">
+            <div className="rounded-xl bg-[#762B3D] p-3">
               <Sparkles size={22} />
             </div>
 
@@ -58,7 +58,7 @@ export default async function LoginPage({ searchParams }: Props) {
         <section className="p-6 sm:p-10">
           <div className="mb-8 md:hidden">
             <div className="flex items-center gap-2 font-bold">
-              <Sparkles className="text-[#7754c8]" />
+              <Sparkles className="text-[#762B3D]" />
               StudySpark AI
             </div>
           </div>
@@ -102,7 +102,7 @@ export default async function LoginPage({ searchParams }: Props) {
                 autoComplete="email"
                 placeholder="you@example.com"
                 required
-                className="w-full rounded-xl border border-[#e8e4dc] px-4 py-3 outline-none focus:border-[#7754c8] focus:ring-2 focus:ring-[#ede5fa]"
+                className="w-full rounded-xl border border-[#E7D4DA] px-4 py-3 outline-none focus:border-[#762B3D] focus:ring-2 focus:ring-[#FCE9ED]"
               />
             </div>
 
@@ -127,7 +127,7 @@ export default async function LoginPage({ searchParams }: Props) {
             <div className="flex justify-end">
               <Link
                 href="/auth/forgot-password"
-                className="text-sm font-medium text-[#7754c8] hover:underline"
+                className="text-sm font-medium text-[#762B3D] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -136,7 +136,7 @@ export default async function LoginPage({ searchParams }: Props) {
             {/* Login button */}
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#7754c8] px-4 py-3 font-semibold text-white transition hover:bg-[#6443b4]"
+              className="w-full rounded-xl bg-[#762B3D] px-4 py-3 font-semibold text-white transition hover:bg-[#622132]"
             >
               Sign in
             </button>
@@ -161,7 +161,7 @@ export default async function LoginPage({ searchParams }: Props) {
             New to StudySpark AI?{" "}
             <Link
               href="/auth/signup"
-              className="font-semibold text-[#7754c8] hover:underline"
+              className="font-semibold text-[#762B3D] hover:underline"
             >
               Create an account
             </Link>

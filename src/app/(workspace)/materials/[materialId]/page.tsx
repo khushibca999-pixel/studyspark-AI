@@ -99,7 +99,7 @@ export default async function MaterialDetailPage({
 
 
   return (
-    <main className="min-h-screen bg-[#faf7f0] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
 
       <div className="mx-auto max-w-4xl space-y-6">
 
@@ -131,7 +131,7 @@ export default async function MaterialDetailPage({
                 Study material
               </span>
 
-              <h1 className="mt-2 break-words text-2xl font-bold text-[#202b46]">
+              <h1 className="mt-2 break-words text-2xl font-bold text-foreground">
                 {material.title}
               </h1>
 
@@ -175,7 +175,7 @@ export default async function MaterialDetailPage({
                   href={downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#7754c8] px-4 py-3 text-sm font-semibold text-white hover:bg-[#6744b7]"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#762B3D] px-4 py-3 text-sm font-semibold text-white hover:bg-[#622132]"
                 >
                   <Download size={17} />
                   Download original PDF
@@ -196,7 +196,7 @@ export default async function MaterialDetailPage({
           <div className="mb-5 flex items-center gap-2">
             <BookOpen size={20} className="text-violet-700"/>
 
-            <h2 className="text-lg font-bold text-[#202b46]">
+            <h2 className="text-lg font-bold text-foreground">
               Study content
             </h2>
           </div>

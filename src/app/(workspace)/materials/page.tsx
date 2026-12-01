@@ -93,7 +93,7 @@ export default async function MaterialsPage({
 
 
   return (
-    <main className="min-h-screen bg-[#faf7f0] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
 
       <div className="mx-auto max-w-6xl space-y-8">
 
@@ -107,7 +107,7 @@ export default async function MaterialsPage({
               STUDY WORKSPACE
             </p>
 
-            <h1 className="mt-2 text-3xl font-bold text-[#202b46]">
+            <h1 className="mt-2 text-3xl font-bold text-foreground">
               Study Materials
             </h1>
 
@@ -118,7 +118,7 @@ export default async function MaterialsPage({
 
           <Link
             href="/subjects"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#202b46] hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-foreground hover:bg-slate-50"
           >
             <BookOpen size={18} />
             My subjects
@@ -183,7 +183,7 @@ export default async function MaterialsPage({
 
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-[#202b46]">
+              <h2 className="text-xl font-bold text-foreground">
                 Your library
               </h2>
 
@@ -241,7 +241,7 @@ export default async function MaterialsPage({
                     </div>
 
 
-                    <h3 className="mt-4 break-words font-bold text-[#202b46]">
+                    <h3 className="mt-4 break-words font-bold text-foreground">
                       {material.title}
                     </h3>
 
@@ -321,7 +321,7 @@ export default async function MaterialsPage({
                 <Upload size={28} />
               </div>
 
-              <h3 className="mt-5 font-bold text-[#202b46]">
+              <h3 className="mt-5 font-bold text-foreground">
                 Your library is empty
               </h3>
 

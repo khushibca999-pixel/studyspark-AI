@@ -45,7 +45,7 @@ export default async function NotesPage() {
   const hasError = notesError || subjectsError || topicsError;
 
   return (
-    <main className="min-h-screen bg-[#faf7f0] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-8">
 
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -55,7 +55,7 @@ export default async function NotesPage() {
               STUDY WORKSPACE
             </p>
 
-            <h1 className="mt-2 text-3xl font-bold text-[#202b46]">
+            <h1 className="mt-2 text-3xl font-bold text-foreground">
               My Notes
             </h1>
 
@@ -66,7 +66,7 @@ export default async function NotesPage() {
 
           <Link
             href="/notes/new"
-            className="rounded-xl bg-[#7754c8] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#6744b7]"
+            className="rounded-xl bg-[#762B3D] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#622132]"
           >
             + Create note
           </Link>

@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import NoteDownload from "@/components/notes/note-download";
 
 import {
   ArrowLeft,
@@ -89,7 +90,7 @@ export default async function NoteDetailPage({ params }: Props) {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#faf7f0] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-4xl space-y-6">
 
         <Link
@@ -111,7 +112,7 @@ export default async function NoteDetailPage({ params }: Props) {
                   STUDY NOTE
                 </div>
 
-                <h1 className="mt-3 break-words text-3xl font-bold text-[#202b46]">
+                <h1 className="mt-3 break-words text-3xl font-bold text-foreground">
                   {note.title}
                 </h1>
               </div>
@@ -159,13 +160,13 @@ export default async function NoteDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl bg-sky-50/70 p-3">
+              <div className="flex items-start gap-3 rounded-xl bg-slate-100 p-3">
                 <Clock3
                   size={18}
-                  className="mt-0.5 shrink-0 text-sky-600"
+                  className="mt-0.5 shrink-0 text-text-secondary"
                 />
                 <div>
-                  <p className="text-xs font-semibold text-sky-700">
+                  <p className="text-xs font-semibold text-text-secondary">
                     Last updated
                   </p>
                   <p className="mt-1 text-sm text-slate-700">
@@ -197,7 +198,7 @@ export default async function NoteDetailPage({ params }: Props) {
 
             {/* Linked material */}
             {material && (
-              <div className="mt-5 flex items-start gap-3 rounded-xl border border-violet-100 bg-violet-50/70 p-4">
+              <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#DCA2AE] bg-brand-soft/60 p-4 shadow-sm">
                 <BookOpen
                   size={19}
                   className="mt-0.5 shrink-0 text-violet-600"
@@ -210,7 +211,7 @@ export default async function NoteDetailPage({ params }: Props) {
 
                   <Link
                     href={`/materials/${material.id}`}
-                    className="mt-1 block text-sm font-semibold text-[#202b46] hover:text-violet-700"
+                    className="mt-1 block text-sm font-semibold text-foreground hover:text-violet-700"
                   >
                     {material.title} →
                   </Link>
@@ -228,7 +229,7 @@ export default async function NoteDetailPage({ params }: Props) {
             </div>
 
             <div>
-              <h2 className="text-lg font-bold text-[#202b46]">
+              <h2 className="text-lg font-bold text-foreground">
                 Your Study Notes
               </h2>
               <p className="mt-0.5 text-xs text-slate-400">
@@ -240,22 +241,22 @@ export default async function NoteDetailPage({ params }: Props) {
           <article
             className="
               break-words text-sm leading-7 text-slate-700
-              [&_h1]:mb-4 [&_h1]:mt-8 [&_h1]:border-b [&_h1]:border-violet-100 [&_h1]:pb-3 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-[#202b46]
-              [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:flex [&_h2]:items-center [&_h2]:gap-2 [&_h2]:rounded-xl [&_h2]:border-l-4 [&_h2]:border-violet-400 [&_h2]:bg-violet-50/70 [&_h2]:px-4 [&_h2]:py-3 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-[#202b46]
+              [&_h1]:mb-4 [&_h1]:mt-8 [&_h1]:border-b [&_h1]:border-violet-100 [&_h1]:pb-3 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-foreground
+              [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:flex [&_h2]:items-center [&_h2]:gap-2 [&_h2]:rounded-xl [&_h2]:border-l-4 [&_h2]:border-violet-400 [&_h2]:bg-violet-50/70 [&_h2]:px-4 [&_h2]:py-3 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-foreground
               [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-violet-800
               [&_p]:my-3 [&_p]:leading-8
-              [&_strong]:font-bold [&_strong]:text-[#202b46]
+              [&_strong]:font-bold [&_strong]:text-foreground
               [&_ul]:my-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6
               [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6
               [&_li]:pl-1 [&_li::marker]:text-violet-500
               [&_blockquote]:my-5 [&_blockquote]:rounded-r-xl [&_blockquote]:border-l-4 [&_blockquote]:border-amber-400 [&_blockquote]:bg-amber-50 [&_blockquote]:px-4 [&_blockquote]:py-3 [&_blockquote]:text-slate-700
               [&_hr]:my-7 [&_hr]:border-slate-200
               [&_table]:my-5 [&_table]:w-full [&_table]:border-collapse [&_table]:text-left [&_table]:text-sm
-              [&_thead]:bg-violet-50 [&_th]:border [&_th]:border-violet-100 [&_th]:px-3 [&_th]:py-3 [&_th]:font-semibold [&_th]:text-[#202b46]
+              [&_thead]:bg-violet-50 [&_th]:border [&_th]:border-violet-100 [&_th]:px-3 [&_th]:py-3 [&_th]:font-semibold [&_th]:text-foreground
               [&_td]:border [&_td]:border-slate-200 [&_td]:px-3 [&_td]:py-3
               [&_tr:nth-child(even)]:bg-slate-50/70
               [&_code]:rounded-md [&_code]:bg-slate-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-violet-800
-              [&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[#202b46] [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-7 [&_pre]:text-slate-100
+              [&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-brand [&_pre]:p-4 [&_pre]:text-sm [&_pre]:leading-7 [&_pre]:text-slate-100
               [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-slate-100
               [&_a]:font-medium [&_a]:text-violet-700 [&_a]:underline [&_a]:underline-offset-2
             "

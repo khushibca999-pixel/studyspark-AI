@@ -37,6 +37,7 @@ import {
   FileText,
   NotebookPen,
   BrainCircuit,
+  Settings
 } from "lucide-react";
 
 const navigation = [
@@ -45,6 +46,7 @@ const navigation = [
   { name: "Materials", href: "/materials", icon: FileText },
   { name: "Notes", href: "/notes", icon: NotebookPen },
   { name: "AI Explanation", href: "/ai/explain", icon: BrainCircuit },
+  { name: "Settings", href: "/settings", icon: Settings },
 ];
 
 function isActivePath(pathname: string, href: string) {
@@ -71,8 +73,8 @@ export function DesktopNavigation() {
             aria-current={isActive ? "page" : undefined}
             className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${
               isActive
-                ? "bg-brand text-white shadow-sm"
-                : "text-text-secondary hover:bg-brand-soft hover:text-brand"
+                ? "bg-white/15 text-white shadow-sm ring-1 ring-inset ring-white/15"
+                : "text-white/75 hover:bg-white/10 hover:text-white"
             }`}
           >
             <Icon size={19} strokeWidth={1.8} />
@@ -90,6 +92,7 @@ const mobileNavigation = [
   { label: "Materials", href: "/materials", icon: FileText },
   { label: "Notes", href: "/notes", icon: NotebookPen },
   { label: "AI Explain", href: "/ai/explain", icon: BrainCircuit },
+  { label: "Settings", href: "/settings", icon: Settings },
 ];
 
 export function MobileNavigation() {
@@ -98,7 +101,7 @@ export function MobileNavigation() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-border bg-surface px-1 pb-[env(safe-area-inset-bottom)] pt-2 lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-border bg-surface px-1 pb-[env(safe-area-inset-bottom)] pt-2 lg:hidden"
     >
       {mobileNavigation.map((item) => {
         const Icon = item.icon;
