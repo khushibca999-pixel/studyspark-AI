@@ -1,4 +1,31 @@
 
+/**
+ * ============================================================
+ * FILE: src/components/dashboard/dashboard-navigation.tsx
+ * FEATURE: Application Navigation
+ * STATUS: IN PROGRESS
+ * ============================================================
+ *
+ * PURPOSE:
+ * Provide shared desktop and mobile navigation.
+ *
+ * DEVELOPMENT PLAN:
+ * [x] Add route-aware active navigation.
+ * [x] Remove Flashcards.
+ * [x] Apply the burgundy and neutral design system.
+ * [x] Provide accessible navigation labels.
+ * [ ] Test all destination routes.
+ *
+ * DEPENDENCIES:
+ * - Next.js App Router
+ * - lucide-react
+ * - globals.css design tokens
+ *
+ * NEXT TASK:
+ * Verify navigation on desktop and mobile.
+ * ============================================================
+ */
+
 "use client";
 
 import Link from "next/link";
@@ -10,7 +37,6 @@ import {
   FileText,
   NotebookPen,
   BrainCircuit,
-  Layers3,
   CheckCircle2,
   ChartNoAxesColumnIncreasing,
 } from "lucide-react";
@@ -21,7 +47,6 @@ const navigation = [
   { name: "Materials", href: "/materials", icon: FileText },
   { name: "Notes", href: "/notes", icon: NotebookPen },
   { name: "AI Explanation", href: "/ai/explain", icon: BrainCircuit },
-  { name: "Flashcards", href: "/flashcards", icon: Layers3 },
   { name: "Quizzes", href: "/quizzes", icon: CheckCircle2 },
   {
     name: "Progress",
@@ -42,7 +67,7 @@ export function DesktopNavigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="space-y-2">
+    <nav aria-label="Main navigation" className="space-y-1.5">
       {navigation.map((item) => {
         const Icon = item.icon;
         const isActive = isActivePath(pathname, item.href);
@@ -52,14 +77,14 @@ export function DesktopNavigation() {
             key={item.name}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
+            className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${
               isActive
-                ? "bg-[#7754c8] text-white"
-                : "text-slate-300 hover:bg-white/10 hover:text-white"
+                ? "bg-brand text-white shadow-sm"
+                : "text-text-secondary hover:bg-brand-soft hover:text-brand"
             }`}
           >
-            <Icon size={19} />
-            {item.name}
+            <Icon size={19} strokeWidth={1.8} />
+            <span>{item.name}</span>
           </Link>
         );
       })}
@@ -73,18 +98,17 @@ const mobileNavigation = [
   { label: "Materials", href: "/materials", icon: FileText },
   { label: "Notes", href: "/notes", icon: NotebookPen },
   { label: "AI Explain", href: "/ai/explain", icon: BrainCircuit },
-  {
-    label: "Progress",
-    href: "/progress",
-    icon: ChartNoAxesColumnIncreasing,
-  },
+  { label: "Progress", href: "/progress", icon: ChartNoAxesColumnIncreasing },
 ];
 
 export function MobileNavigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-10 grid grid-cols-6 border-t border-[#e8e4dc] bg-white px-1 py-3 lg:hidden">
+    <nav
+      aria-label="Mobile navigation"
+      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-border bg-surface px-1 pb-[env(safe-area-inset-bottom)] pt-2 lg:hidden"
+    >
       {mobileNavigation.map((item) => {
         const Icon = item.icon;
         const isActive = isActivePath(pathname, item.href);
@@ -94,13 +118,13 @@ export function MobileNavigation() {
             key={item.label}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-medium transition ${
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-2 text-[10px] font-medium transition-colors ${
               isActive
-                ? "text-[#7754c8]"
-                : "text-slate-500 hover:text-[#7754c8]"
+                ? "text-brand"
+                : "text-text-muted hover:text-brand"
             }`}
           >
-            <Icon size={19} />
+            <Icon size={20} strokeWidth={isActive ? 2.2 : 1.7} />
             <span className="truncate">{item.label}</span>
           </Link>
         );
