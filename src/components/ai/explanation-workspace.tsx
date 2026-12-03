@@ -1,7 +1,9 @@
 
 "use client";
 
-import { useState } from "react";
+
+import { useRef, useState } from "react";
+import { FileText, Upload, X } from "lucide-react";
 import { TemplateSelector } from "@/components/ai/template-selector";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -18,6 +20,8 @@ type ExplanationDepth =
 export function ExplanationWorkspace() {
   const [sourceContent, setSourceContent] = useState("");
   const [userRequest, setUserRequest] = useState("");
+  const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [mode, setMode] = useState<TemplateMode>("auto");
   const [templateIds, setTemplateIds] = useState<string[]>([]);
@@ -44,14 +48,37 @@ export function ExplanationWorkspace() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  function handlePdfChange(file?: File) {
+
+    setError("");
+    setSuccess("");
+
+    if (!file) return;
+
+    if (
+      file.type !== "application/pdf" &&
+      !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+      setError("Please select a PDF file.");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setError("PDF must be smaller than 10 MB.");
+      return;
+    }
+
+    setPdfFile(file);
+  }
+
   async function generateExplanation() {
     setError("");
     setSuccess("");
     setExplanation("");
     setGeneratedAt(null);
 
-    if (!sourceContent.trim()) {
-      setError("Please paste some content to explain.");
+    if (!sourceContent.trim() && !pdfFile) {
+      setError("Please paste study material or upload a PDF.");
       return;
     }
 
@@ -68,13 +95,11 @@ export function ExplanationWorkspace() {
     setGenerating(true);
 
     try {
-      const response = await fetch("/api/ai/explain", {
-        method: "POST",
-        signal: AbortSignal.timeout(65000),
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+      const formData = new FormData();
+
+      formData.append(
+        "payload",
+        JSON.stringify({
           mode,
           templateIds,
           customTemplateId,
@@ -89,6 +114,15 @@ export function ExplanationWorkspace() {
           includeVisuals,
           materialId: null,
         }),
+      );
+
+      if (pdfFile) {
+        formData.append("file", pdfFile);
+      }
+
+      const response = await fetch("/api/ai/explain", {
+        method: "POST",
+        body: formData,
       });
 
       const data = await response.json();
@@ -185,6 +219,7 @@ export function ExplanationWorkspace() {
     setNoteTitle("");
     setError("");
     setSuccess("");
+    setPdfFile(null);
   }
 
   return (
@@ -207,6 +242,46 @@ export function ExplanationWorkspace() {
           Clear workspace
         </button>
       </header>
+      
+      <div className="relative mb-6 overflow-hidden rounded-2xl border border-[#F1C8D2] bg-gradient-to-r from-[#FFF0F3] via-[#FFF8F1] to-[#FCE9ED] p-5 shadow-sm sm:p-6">
+        <div className="pointer-events-none absolute -right-3 -top-5 text-6xl opacity-20">
+          🌸
+        </div>
+        <div className="pointer-events-none absolute bottom-0 right-16 text-4xl opacity-20">
+          🌿
+        </div>
+
+        <div className="relative z-10">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-bold text-[#762B3D]">
+              🌸 StudySpark AI — Usage Notice
+            </h2>
+            <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-[#762B3D]">
+              Free tier
+            </span>
+          </div>
+
+          <p className="mt-3 text-sm font-semibold text-[#762B3D]">
+            AI Model: gemini-3.5-flash-lite
+          </p>
+
+          <p className="mt-2 text-sm leading-6 text-[#76515B]">
+            StudySpark AI currently uses the Gemini API free tier.
+            Usage limits apply to requests per minute and per day.
+            These limits may vary depending on your project and can change.
+          </p>
+
+          <a
+            href="https://ai.google.dev/gemini-api/docs/rate-limits"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex text-sm font-semibold text-[#A10F3D] underline underline-offset-2 hover:text-[#762B3D]"
+          >
+            Read Google&apos;s official rate-limit documentation →
+          </a>
+        </div>
+      </div>
+
 
       <section className="space-y-5 rounded-3xl border border-[#E7D4DA] bg-white p-4 shadow-sm sm:p-6 lg:p-7">
         <section className="rounded-2xl border border-dashed border-[#DCA2AE] bg-[#FAF8F5] p-4 sm:p-5">
@@ -216,6 +291,74 @@ export function ExplanationWorkspace() {
               Paste text from your book, lecture, article, or study notes.
             </p>
           </div>
+
+          <div className="mb-4 rounded-2xl border border-dashed border-[#DCA2AE] bg-white p-4">
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/pdf,.pdf"
+              className="hidden"
+              onChange={(event) => {
+                handlePdfChange(event.target.files?.[0]);
+                event.target.value = "";
+              }}
+            />
+
+            {pdfFile ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="rounded-xl bg-[#FCE9ED] p-3 text-brand">
+                    <FileText size={23} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {pdfFile.name}
+                    </p>
+                    <p className="text-xs text-text-muted">
+                      {(pdfFile.size / (1024 * 1024)).toFixed(2)} MB · PDF selected
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPdfFile(null)}
+                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+                >
+                  <X size={16} />
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center gap-2 py-3 text-center">
+                <div className="rounded-full bg-[#FCE9ED] p-3 text-brand">
+                  <Upload size={23} />
+                </div>
+
+                <p className="text-sm font-semibold text-foreground">
+                  Upload your study PDF
+                </p>
+
+                <p className="text-xs text-text-muted">
+                  Select a PDF up to 10 MB. You can also paste text below.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="mt-2 rounded-xl border border-[#DCA2AE] bg-[#FCE9ED] px-4 py-2 text-sm font-semibold text-brand transition hover:bg-[#F8DCE4]"
+                >
+                  Choose PDF
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p className="mb-2 text-center text-xs font-medium text-text-muted">
+            You can use pasted text, a PDF, or both
+          </p>
+
           <textarea
             value={sourceContent}
             onChange={(event) => setSourceContent(event.target.value)}

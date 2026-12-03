@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
-  Plus,
   Search,
   FileText,
   Trash2,
@@ -124,6 +123,7 @@ export default function NotesLibrary({
   return (
     <div className="space-y-6">
       <div className="flex justify-end">
+        {/*
         <Link
           href="/notes/new"
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#762B3D] px-5 py-3 text-sm font-semibold text-white hover:bg-[#622132]"
@@ -131,6 +131,7 @@ export default function NotesLibrary({
           <Plus size={18} />
           Create note
         </Link>
+        */}
       </div>
 
       {/* Search and filters */}

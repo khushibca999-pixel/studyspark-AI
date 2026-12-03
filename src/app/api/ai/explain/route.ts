@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { extractText, getDocumentProxy } from "unpdf";
 
 import { createClient } from "@/lib/supabase/server";
 import { explanationInputSchema } from "@/lib/validations/ai";
@@ -8,7 +9,6 @@ import {
   buildExplanationPrompt,
   type CustomTemplateRow,
 } from "@/lib/ai/explanation-prompt";
-
 import {
   generateExplanation,
   GeminiError,
@@ -16,11 +16,13 @@ import {
 
 export const runtime = "nodejs";
 
+const MAX_PDF_SIZE = 10 * 1024 * 1024;
+const MAX_SOURCE_LENGTH = 100_000;
+
 export async function POST(request: Request) {
   try {
     // 1. Authenticate the user
     const supabase = await createClient();
-
     const { data: authData, error: authError } =
       await supabase.auth.getClaims();
 
@@ -33,9 +35,112 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Validate the request
-    const body = await request.json();
-    const validation = explanationInputSchema.safeParse(body);
+    // 2. Read pasted text and optional PDF
+    const formData = await request.formData();
+    const payload = formData.get("payload");
+    const pdfFile = formData.get("file");
+
+    if (typeof payload !== "string") {
+      return NextResponse.json(
+        { error: "Invalid explanation request." },
+        { status: 400 },
+      );
+    }
+
+    let body: unknown;
+
+    try {
+      body = JSON.parse(payload);
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid explanation request data." },
+        { status: 400 },
+      );
+    }
+
+    if (!body || typeof body !== "object" || !("sourceContent" in body)) {
+      return NextResponse.json(
+        { error: "Invalid explanation request data." },
+        { status: 400 },
+      );
+    }
+
+    const requestBody = body as Record<string, unknown>;
+    const pastedContent =
+      typeof requestBody.sourceContent === "string"
+        ? requestBody.sourceContent.trim()
+        : "";
+
+    let pdfContent = "";
+
+    // 3. Extract text from an optional PDF
+    if (pdfFile instanceof File && pdfFile.size > 0) {
+      if (pdfFile.size > MAX_PDF_SIZE) {
+        return NextResponse.json(
+          { error: "PDF must be smaller than 10 MB." },
+          { status: 400 },
+        );
+      }
+
+      if (
+        pdfFile.type !== "application/pdf" &&
+        !pdfFile.name.toLowerCase().endsWith(".pdf")
+      ) {
+        return NextResponse.json(
+          { error: "Please upload a valid PDF file." },
+          { status: 400 },
+        );
+      }
+
+      const bytes = new Uint8Array(await pdfFile.arrayBuffer());
+      const pdf = await getDocumentProxy(bytes);
+      const result = await extractText(pdf, { mergePages: true });
+
+      pdfContent = result.text.trim();
+
+      if (!pdfContent) {
+        return NextResponse.json(
+          {
+            error:
+              "No readable text was found in this PDF. It may be a scanned document.",
+          },
+          { status: 400 },
+        );
+      }
+    }
+
+    // 4. Combine PDF text and pasted text
+    const combinedContent = [
+      pastedContent,
+      pdfContent
+        ? `PDF STUDY MATERIAL:\n${pdfContent}`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
+    if (!combinedContent) {
+      return NextResponse.json(
+        { error: "Please paste study material or upload a PDF." },
+        { status: 400 },
+      );
+    }
+
+    if (combinedContent.length > MAX_SOURCE_LENGTH) {
+      return NextResponse.json(
+        {
+          error:
+            "Your combined study material is too long. Please use a shorter PDF or paste less text. Maximum: 100,000 characters.",
+        },
+        { status: 400 },
+      );
+    }
+
+    // 5. Validate the complete request
+    const validation = explanationInputSchema.safeParse({
+      ...requestBody,
+      sourceContent: combinedContent,
+    });
 
     if (!validation.success) {
       return NextResponse.json(
@@ -49,7 +154,7 @@ export async function POST(request: Request) {
 
     const input = validation.data;
 
-    // 3. Retrieve the selected custom template, if applicable
+    // 6. Retrieve the selected custom template, if applicable
     let customTemplate: CustomTemplateRow | undefined;
 
     if (input.mode === "custom" && input.customTemplateId) {
@@ -72,24 +177,17 @@ export async function POST(request: Request) {
       customTemplate = data;
     }
 
-    // 4. Build the prompt
+    // 7. Build prompt and generate explanation
     const prompt = buildExplanationPrompt(input, customTemplate);
-
-    // 5. Generate the explanation
     const explanation = await generateExplanation(prompt);
 
-    // 6. Return the result
     return NextResponse.json({
       success: true,
       explanation,
       mode: input.mode,
       generatedAt: new Date().toISOString(),
     });
-  } 
-  
-  
-  catch (error) {
-
+  } catch (error) {
     console.error("Explanation generation error:", error);
 
     if (
@@ -97,9 +195,7 @@ export async function POST(request: Request) {
       error.message.includes("GEMINI_API_KEY")
     ) {
       return NextResponse.json(
-        {
-          error: "AI service is not configured correctly.",
-        },
+        { error: "AI service is not configured correctly." },
         { status: 503 },
       );
     }
@@ -129,5 +225,4 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
-
 }

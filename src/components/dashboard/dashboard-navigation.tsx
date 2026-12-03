@@ -87,10 +87,10 @@ export function MobileNavigation() {
             key={item.label}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-2 text-[9px] font-medium transition-colors sm:text-[10px] ${
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[9px] font-medium transition-all duration-200 sm:text-[10px] ${
               isActive
-                ? "text-brand"
-                : "text-text-muted hover:text-brand"
+                ? "bg-[#FCE5EC] text-[#A10F3D] shadow-sm ring-1 ring-inset ring-[#F3C4D1]"
+                : "text-text-muted hover:bg-[#FFF0F3] hover:text-[#A10F3D]"
             }`}
           >
             <Icon size={19} strokeWidth={isActive ? 2.2 : 1.7} />

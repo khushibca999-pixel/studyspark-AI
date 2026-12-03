@@ -989,34 +989,57 @@ export default async function DashboardPage() {
 
         {/* BOTTOM GO TO SUBJECT BANNER */}
 
-        <section className="relative isolate flex min-h-[115px] items-center justify-between overflow-hidden rounded-[24px] border border-[#F3C2D0] bg-gradient-to-r from-[#F9C4D4] via-[#F8D5DF] to-[#F7C1D1] px-6 py-6 shadow-[0_5px_18px_rgba(161,15,61,0.05)] sm:px-10">
+        <section className="relative isolate flex min-h-[115px] items-center justify-between gap-3 overflow-hidden rounded-[24px] border border-[#F3C2D0] bg-gradient-to-r from-[#F9C4D4] via-[#F8D5DF] to-[#F7C1D1] px-4 py-5 shadow-[0_5px_18px_rgba(161,15,61,0.05)] sm:gap-6 sm:px-10 sm:py-6">
+
           <div className="pointer-events-none absolute -left-8 top-2 h-24 w-24 rounded-full bg-white/20" />
+
           <div className="pointer-events-none absolute left-[45%] top-4 h-5 w-5 rounded-full bg-white/25" />
 
-          <div className="relative z-10 hidden sm:block">
-            <p className="text-sm font-semibold text-[#762B3D]">
-              Keep learning, one step at a time.
-            </p>
+          {/* Left content: book illustration and message */}
+
+          <div className="relative z-10 flex min-w-0 flex-1 items-center gap-3 sm:gap-5">
+
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E9A8BA] bg-white/40 text-[#A10F3D] shadow-sm sm:h-16 sm:w-16">
+              <BookOpenText
+                size={32}
+                strokeWidth={1.5}
+                className="sm:hidden"
+              />
+
+              <BookOpenText
+                size={43}
+                strokeWidth={1.4}
+                className="hidden sm:block"
+              />
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-xs font-bold leading-5 text-[#762B3D] sm:text-sm">
+                Keep learning, one step at a time.
+              </p>
+
+              <p className="mt-1 hidden text-xs text-[#8B5264] sm:block">
+                Explore your subjects and continue making progress.
+              </p>
+            </div>
+
           </div>
+
+          {/* Action button */}
 
           <Link
             href="/subjects"
-            className="relative z-20 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#A10F3D] px-6 py-3 text-sm font-bold text-white shadow-[0_5px_12px_rgba(118,13,44,0.18)] transition hover:-translate-y-0.5 hover:bg-[#760D2C]"
+            className="relative z-20 inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#A10F3D] px-3.5 py-2.5 text-xs font-bold text-white shadow-[0_5px_12px_rgba(118,13,44,0.18)] transition hover:-translate-y-0.5 hover:bg-[#760D2C] sm:min-h-12 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
           >
             Go to Subject
-            <ArrowRight size={17} />
+            <ArrowRight size={15} />
           </Link>
 
-          {/* Decorative open-book illustration */}
+          <Sparkles
+            size={17}
+            className="pointer-events-none absolute right-3 top-3 text-[#C43C69]/60"
+          />
 
-          <div className="pointer-events-none absolute bottom-2 right-5 hidden items-end gap-1 text-[#A10F3D]/80 sm:flex">
-            <BookOpenText
-              size={74}
-              strokeWidth={1.3}
-              className="drop-shadow-sm"
-            />
-            <Sparkles size={17} className="mb-12 text-[#C43C69]" />
-          </div>
         </section>
 
         <footer className="pb-2 text-center text-[11px] text-[#A18F95]">

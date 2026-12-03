@@ -1,36 +1,436 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StudySpark AI 📚
+
+An AI-powered study workspace built with Next.js, TypeScript, Supabase, and Google Gemini API. StudySpark AI helps students understand study materials, generate personalized explanations, and organize AI-generated learning notes.
+
+🔗 **Live Demo:** [Add your deployed Vercel URL](YOUR_LIVE_DEMO_URL)
+🎥 **Demo Video:** [Watch the project walkthrough](YOUR_DEMO_VIDEO_URL)
+📂 **Repository:** [https://github.com/khushibca999-pixel/studyspark-AI.git]
+🏷️ **Release:** `v1.0.0`
+
+---
+
+## Overview
+
+StudySpark AI is a full-stack learning application designed to make study materials easier to understand through AI-generated explanations.
+
+Users can paste text or upload PDF documents, customize how the AI explains the material, and generate structured explanations based on their knowledge level, preferred depth, and learning requirements. Generated explanations can be saved to the user's personal notes for future revision.
+
+The application combines AI integration, document processing, authentication, database operations, and responsive UI design into a practical learning workspace.
+
+**Release v1.0.0** represents the first portfolio release of StudySpark AI, focusing on the core AI explanation workflow and essential study-management features.
+
+---
+
+## Features
+
+### AI Explanation
+
+- **Text-Based Explanation** — Generate explanations from pasted study material.
+- **PDF Upload** — Upload text-based PDF documents and generate explanations from their extracted content.
+- **Combined Input** — Use pasted text and PDF content together in a single explanation request.
+- **Knowledge Level Selection** — Choose Beginner, Intermediate, Advanced, or Expert.
+- **Explanation Depth** — Select Short, Balanced, Detailed, or Comprehensive.
+- **Language Customization** — Request explanations in a preferred language.
+- **Custom Instructions** — Add specific instructions to guide the AI response.
+- **Source Policy** — Configure the explanation's source approach.
+- **Markdown Rendering** — Display generated explanations with headings, lists, tables, and formatted content.
+
+### Customizable Templates
+
+- Select predefined explanation templates.
+- Apply templates to structure AI-generated explanation.
+
+### Learning Support
+
+- Include practical examples.
+- Generate practice questions.
+- Request visual explanations such as diagrams, tables, or structured representations.
+
+### Notes Management
+
+- Save generated explanations to personal notes.
+- Manage and revisit saved study notes.
+- Organize notes with subject and topic associations where supported.
+
+### Authentication and Data Management
+
+- Supabase authentication.
+- Protected workspace pages.
+- User-specific data management.
+- Persistent storage of application data.
+
+### User Interface
+
+- Responsive layouts for desktop and mobile devices.
+- Consistent StudySpark AI design system.
+- Loading, error, and success feedback.
+- Clear workspace controls.
+- Floral AI usage notice with a link to official Gemini API rate-limit documentation.
+
+---
+
+## Tech Stack
+
+| Technology        | Purpose                                          |
+| ----------------- | ------------------------------------------------ |
+| Next.js           | Full-stack application framework and routing     |
+| React             | User interface development                       |
+| TypeScript        | Type safety                                      |
+| Tailwind CSS      | Styling and responsive layouts                   |
+| Supabase          | Authentication and database                      |
+| Supabase Auth     | User registration, login, and session management |
+| Google Gemini API | AI-powered explanations                          |
+| Zod               | Input validation                                 |
+| React Hook Form   | Form management                                  |
+| React Markdown    | Rendering AI-generated Markdown                  |
+| remark-gfm        | GitHub Flavored Markdown support                 |
+| unpdf             | Text extraction from PDF documents               |
+| Lucide React      | UI icons                                         |
+| Vercel            | Production deployment                            |
+| Git & GitHub      | Version control and source code hosting          |
+
+---
+
+## Application Architecture
+
+StudySpark AI follows a full-stack architecture using Next.js API routes.
+
+- The frontend provides the AI explanation workspace, input controls, templates, and generated result interface.
+- Users can submit pasted study material, PDF files, or both.
+- The backend authenticates the user and validates the request.
+- PDF text is extracted on the server using `unpdf`.
+- The application combines the extracted PDF text with pasted content.
+- The explanation prompt is built using the selected settings and template.
+- Google Gemini API generates the explanation.
+- The generated explanation is returned to the frontend.
+- Users can save the generated explanation to their personal notes through the application backend.
+- Supabase manages authentication and persistent user-specific data.
+
+### AI Explanation Workflow
+
+```text
+User
+ │
+ ▼
+AI Explanation Workspace
+ │
+ ├── Pasted Study Material
+ │
+ └── PDF Upload
+       │
+       ▼
+Next.js API Route
+       │
+       ├── Authenticate User
+       ├── Validate Request
+       ├── Extract PDF Text
+       ├── Combine Source Content
+       └── Build Explanation Prompt
+              │
+              ▼
+       Google Gemini API
+              │
+              ▼
+       Generated Explanation
+              │
+              ▼
+       React Markdown Renderer
+              │
+              ▼
+       Save to Personal Notes
+              │
+              ▼
+       Supabase Database
+```
+
+### API Routes
+
+| Endpoint                    | Purpose                                                  |
+| --------------------------- | -------------------------------------------------------- |
+| `POST /api/ai/explain`      | Generate an AI explanation from submitted study material |
+| `POST /api/ai/explain/save` | Save a generated explanation to Notes                    |
+
+The API route overview above covers the core explanation workflow. Refer to the repository for the complete API implementation.
+
+---
+
+## Authentication & Data Security
+
+- Authentication is handled through Supabase Auth.
+- Protected workspace routes require an authenticated user.
+- Server-side validation is performed using Zod.
+- API requests are processed on the server.
+- PDF uploads have a size limit and file validation.
+- User-specific data is managed through Supabase.
+- Environment variables are used for private configuration.
+- Sensitive API credentials are not committed to the repository.
+
+---
+
+## Project Structure
+
+```text
+studyspark-ai/
+│
+├── docs/
+│   ├── screenshots/
+│   │   ├── dashboard.png
+│   │   ├── ai-explanation.png
+│   │   ├── pdf-upload.png
+│   │   ├── generated-explanation.png
+│   │   ├── notes.png
+│   │   └── mobile-view.png
+│   │
+│   └── demo/
+│       └── demo-video-link.md
+│
+├── public/
+│   └── [Static assets]
+│
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── ai/
+│   │   │       └── explain/
+│   │   │           └── route.ts
+│   │   │
+│   │   └── [Application routes]
+│   │
+│   ├── components/
+│   │   ├── ai/
+│   │   │   ├── explanation-workspace.tsx
+│   │   │   └── template-selector.tsx
+│   │   │
+│   │   └── [Other UI components]
+│   │
+│   └── lib/
+│       ├── ai/
+│       │   ├── gemini.ts
+│       │   └── explanation-prompt.ts
+│       │
+│       ├── supabase/
+│       │   └── [Supabase clients]
+│       │
+│       └── validations/
+│           └── ai.ts
+│
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── next.config.ts
+└── README.md
+```
+
+*Note: This is a simplified project structure. Some folders and files are represented generically. Refer to the repository for the complete source tree.*
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- A Supabase project
+- A Google Gemini API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/khushibca999-pixel/studyspark-AI.git
+cd studyspark-ai
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root.
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+GEMINI_API_KEY=your_google_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Use the environment variable names required by your project configuration.
+
+Never commit `.env.local` or any secret credentials to GitHub.
+
+### 4. Configure Supabase
+
+Configure your Supabase project with the required application features:
+
+- Authentication settings.
+- Database tables required by the application.
+- User-specific data relationships.
+- Row Level Security policies where applicable.
+
+Refer to the project's database implementation for the exact schema and policies.
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 6. Create a Production Build
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## PDF Document Support
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+StudySpark AI supports PDF-based study material through server-side text extraction.
 
-## Deploy on Vercel
+- Maximum upload size: 10 MB.
+- Text is extracted from the uploaded PDF.
+- Extracted PDF content can be combined with manually pasted text.
+- The combined material is sent to the AI explanation workflow.
+- Image-only scanned PDFs are not supported by the current text extraction implementation.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI Model and Usage
+
+StudySpark AI currently uses **Gemini 3.5 Flash-Lite** through the Google Gemini API.
+
+The project is configured to use the Gemini API free tier. Actual requests-per-minute and requests-per-day limits depend on the Google AI Studio project's usage tier and model availability.
+
+For current limits, refer to Google's official documentation:
+
+- [Gemini API Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+- [Google AI Studio](https://aistudio.google.com/)
+
+---
+
+## Screenshots
+
+Screenshots will be added to the `docs/screenshots/` directory.
+
+### Dashboard
+
+
+
+### AI Explanation Workspace
+
+
+
+### PDF Upload
+
+
+
+### Generated Explanation
+
+
+
+### Notes Management
+
+
+
+### Mobile Responsive View
+
+
+
+*Replace these image paths with the actual screenshots captured from the deployed application.*
+
+---
+
+## Deployment
+
+StudySpark AI is intended to be deployed using Vercel.
+
+Deployment steps:
+
+1. Connect the GitHub repository to Vercel.
+2. Configure the required environment variables in Vercel.
+3. Deploy the application.
+4. Verify authentication, AI generation, PDF upload, and notes functionality in production.
+
+🔗 **Live Application:** [Add your deployed URL](YOUR_LIVE_DEMO_URL)
+
+🎥 **Demo Video:** [Add your demo video URL](YOUR_DEMO_VIDEO_URL)
+
+---
+
+## Release v1.0.0
+
+**StudySpark AI — Initial Portfolio Release**
+
+Release `v1.0.0` focuses on the core AI-powered study workflow.
+
+### Included in this release
+
+- AI-generated explanations from pasted study material.
+- PDF upload and text extraction.
+- Combined PDF and pasted-text input.
+- Knowledge-level and explanation-depth customization.
+- Explanation templates.
+- Examples, practice questions, and visual explanation settings.
+- Markdown-formatted AI output.
+- Save generated explanations to Notes.
+- Supabase authentication and protected workspace.
+- Responsive user interface.
+
+This release establishes the foundation for future improvements to the learning experience.
+
+---
+
+## What I Learned
+
+Building StudySpark AI helped me practice and understand:
+
+- Building a full-stack application with Next.js.
+- Developing React components using TypeScript.
+- Designing responsive interfaces with Tailwind CSS.
+- Integrating a generative AI API.
+- Building AI prompt workflows.
+- Handling multipart form data.
+- Extracting text from PDF documents.
+- Validating API input with Zod.
+- Implementing authentication using Supabase.
+- Working with user-specific database records.
+- Handling loading, error, and success states.
+- Managing environment variables.
+- Organizing a full-stack application.
+- Testing production builds.
+- Version control with Git and GitHub.
+- Deploying applications using Vercel.
+
+---
+
+## Future Improvements
+
+Potential improvements for future versions:
+
+- OCR support for scanned PDF documents.
+- More advanced AI explanation templates.
+- Improved note organization and search.
+- Export generated explanations to PDF and DOCX.
+- Revision and spaced-repetition features.
+- More interactive learning tools.
+- Usage tracking and improved AI request handling.
+
+These improvements are planned possibilities and are not necessarily included in Release v1.0.0.
+
+---
+
+**Built as a practical full-stack portfolio project.**
+
+*StudySpark AI — Learn smarter, understand better.*
