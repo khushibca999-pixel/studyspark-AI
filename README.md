@@ -2,8 +2,8 @@
 
 An AI-powered study workspace built with Next.js, TypeScript, Supabase, and Google Gemini API. StudySpark AI helps students understand study materials, generate personalized explanations, and organize AI-generated learning notes.
 
-🔗 **Live Demo:** [Add your deployed Vercel URL](YOUR_LIVE_DEMO_URL)
-🎥 **Demo Video:** [Watch the project walkthrough](YOUR_DEMO_VIDEO_URL)
+🔗 **Live Demo:** [https://studyspark-ai-xkd5.vercel.app]
+🎥 **Demo Video:** [https://youtu.be/C28inSo_oOM]
 📂 **Repository:** [https://github.com/khushibca999-pixel/studyspark-AI.git]
 🏷️ **Release:** `v1.0.0`
 
@@ -167,64 +167,199 @@ The API route overview above covers the core explanation workflow. Refer to the 
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 studyspark-ai/
 │
 ├── docs/
-│   ├── screenshots/
-│   │   ├── dashboard.png
-│   │   ├── ai-explanation.png
-│   │   ├── pdf-upload.png
-│   │   ├── generated-explanation.png
-│   │   ├── notes.png
-│   │   └── mobile-view.png
-│   │
-│   └── demo/
-│       └── demo-video-link.md
-│
-├── public/
-│   └── [Static assets]
+│   └── screenshots/
+│       ├── AI_Explanation.png
+│       ├── Dashboard_desktop.png
+│       ├── Materials.png
+│       ├── My_notes.png
+│       ├── Revision.png
+│       └── Subjects.png
 │
 ├── src/
+│   │
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── ai/
-│   │   │       └── explain/
-│   │   │           └── route.ts
+│   │   ├── (workspace)/
+│   │   │   ├── ai/
+│   │   │   │   └── explain/
+│   │   │   │       └── page.tsx
+│   │   │   │
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── materials/
+│   │   │   │   ├── [materialId]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── notes/
+│   │   │   │   ├── [noteId]/
+│   │   │   │   │   ├── edit/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── new/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── revision/
+│   │   │   │   ├── archived/
+│   │   │   │   │   ├── actions.ts
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── history/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── insights/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── settings/
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── subjects/
+│   │   │   │   ├── [subjectId]/
+│   │   │   │   │   ├── topics/
+│   │   │   │   │   │   └── [topicId]/
+│   │   │   │   │   │       ├── actions.ts
+│   │   │   │   │   │       └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── layout.tsx
+│   │   │   └── loading.tsx
 │   │   │
-│   │   └── [Application routes]
+│   │   ├── api/
+│   │   │   ├── ai/
+│   │   │   │   ├── explain/
+│   │   │   │   │   ├── material/
+│   │   │   │   │   │   └── [materialId]/
+│   │   │   │   │   │       └── route.ts
+│   │   │   │   │   ├── save/
+│   │   │   │   │   │   └── route.ts
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── templates/
+│   │   │   │       ├── [templateId]/
+│   │   │   │       │   └── route.ts
+│   │   │   │       └── route.ts
+│   │   │   │
+│   │   │   ├── auth/
+│   │   │   │   └── profile/
+│   │   │   │       └── route.ts
+│   │   │   │
+│   │   │   ├── health/
+│   │   │   │   ├── ai/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── supabase/
+│   │   │   │       └── route.ts
+│   │   │   │
+│   │   │   ├── materials/
+│   │   │   │   └── route.ts
+│   │   │   ├── notes/
+│   │   │   │   ├── [noteId]/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── route.ts
+│   │   │   ├── subjects/
+│   │   │   └── topics/
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── callback/
+│   │   │   │   └── route.ts
+│   │   │   ├── confirm/
+│   │   │   ├── forgot-password/
+│   │   │   │   └── page.tsx
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   ├── reset-password/
+│   │   │   │   └── page.tsx
+│   │   │   ├── signup/
+│   │   │   │   └── page.tsx
+│   │   │   └── actions.ts
+│   │   │
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
 │   │
 │   ├── components/
 │   │   ├── ai/
+│   │   │   ├── custom-template-builder.tsx
 │   │   │   ├── explanation-workspace.tsx
 │   │   │   └── template-selector.tsx
 │   │   │
-│   │   └── [Other UI components]
+│   │   ├── auth/
+│   │   │   ├── google-button.tsx
+│   │   │   └── password-input.tsx
+│   │   │
+│   │   ├── dashboard/
+│   │   │   └── dashboard-navigation.tsx
+│   │   │
+│   │   ├── materials/
+│   │   │   └── material-form.tsx
+│   │   │
+│   │   ├── notes/
+│   │   │   ├── note-download.tsx
+│   │   │   ├── note-form.tsx
+│   │   │   └── notes-library.tsx
+│   │   │
+│   │   ├── revision/
+│   │   │   ├── archived-topic-actions.tsx
+│   │   │   ├── revision-review-button.tsx
+│   │   │   └── revision-topic-button.tsx
+│   │   │
+│   │   └── shared/
+│   │       └── confirm-action-form.tsx
 │   │
-│   └── lib/
-│       ├── ai/
-│       │   ├── gemini.ts
-│       │   └── explanation-prompt.ts
-│       │
-│       ├── supabase/
-│       │   └── [Supabase clients]
-│       │
-│       └── validations/
-│           └── ai.ts
+│   ├── lib/
+│   │   ├── ai/
+│   │   │   ├── client.ts
+│   │   │   ├── explanation-prompt.ts
+│   │   │   ├── gemini.ts
+│   │   │   ├── master-instructions.ts
+│   │   │   ├── prompt-builder.ts
+│   │   │   ├── source-policy.ts
+│   │   │   ├── template-library.ts
+│   │   │   ├── template-selection.ts
+│   │   │   └── template-types.ts
+│   │   │
+│   │   ├── notes/
+│   │   │   └── server.ts
+│   │   │
+│   │   ├── pdf/
+│   │   │   └── extract-text.ts
+│   │   │
+│   │   ├── supabase/
+│   │   │   ├── client.ts
+│   │   │   ├── proxy.ts
+│   │   │   └── server.ts
+│   │   │
+│   │   ├── validations/
+│   │   │   ├── ai.ts
+│   │   │   ├── auth.ts
+│   │   │   ├── explanation.ts
+│   │   │   ├── materials.ts
+│   │   │   ├── notes.ts
+│   │   │   └── subjects.ts
+│   │   │
+│   │   └── utils.ts
+│   │
+│   └── proxy.ts
 │
 ├── .env.example
 ├── .gitignore
+├── AGENTS.md
+├── eslint.config.mjs
+├── next.config.ts
 ├── package.json
 ├── package-lock.json
+├── README.md
 ├── tsconfig.json
-├── next.config.ts
-└── README.md
+└── next-env.d.ts
 ```
-
-*Note: This is a simplified project structure. Some folders and files are represented generically. Refer to the repository for the complete source tree.*
-
 ---
 
 ## Getting Started
@@ -322,33 +457,29 @@ For current limits, refer to Google's official documentation:
 
 ## Screenshots
 
-Screenshots will be added to the `docs/screenshots/` directory.
-
 ### Dashboard
 
-
+![StudySpark AI -Dashboard](docs/screenshots/Dashboard_desktop.png)
 
 ### AI Explanation Workspace
 
+![StudySpark AI -Generate Explanation Workspace](docs/screenshots/AI_Explanation.png)
 
+### Materials Workspace
 
-### PDF Upload
+![StudySpark AI -Materials](docs/screenshots/Materials.png)
 
+### Subjects Workspace
 
+![StudySpark AI -Subjects](docs/screenshots/subjects.png)
 
-### Generated Explanation
+### My Notes
 
+![StudySpark AI -Notes Workspaces](docs/screenshots/My_notes.png)
 
+### revision workspace
 
-### Notes Management
-
-
-
-### Mobile Responsive View
-
-
-
-*Replace these image paths with the actual screenshots captured from the deployed application.*
+![StudySpark AI -Revision Workspace](docs/screenshots/Revision.png)
 
 ---
 
@@ -363,9 +494,9 @@ Deployment steps:
 3. Deploy the application.
 4. Verify authentication, AI generation, PDF upload, and notes functionality in production.
 
-🔗 **Live Application:** [Add your deployed URL](YOUR_LIVE_DEMO_URL)
+🔗 **Live Application:** [https://studyspark-ai-xkd5.vercel.app]
 
-🎥 **Demo Video:** [Add your demo video URL](YOUR_DEMO_VIDEO_URL)
+🎥 **Demo Video:** [https://youtu.be/C28inSo_oOM]
 
 ---
 
