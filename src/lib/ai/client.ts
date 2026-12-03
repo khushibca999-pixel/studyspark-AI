@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 export const AI_MODEL =
-  process.env.GEMINI_MODEL || "gemini-3.6-flash";
+  process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 export function getAIClient() {
   const apiKey = process.env.GEMINI_API_KEY;

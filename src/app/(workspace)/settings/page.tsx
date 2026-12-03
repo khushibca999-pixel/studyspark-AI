@@ -91,7 +91,7 @@ export default async function SettingsPage() {
       {/* Page heading */}
       <header className="space-y-2">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-[#FCE9ED] p-3 text-[#762B3D]">
+          <div className="rounded-xl bg-[#FFF0F3] p-3 text-[#762B3D]">
             <Settings size={25} />
           </div>
 

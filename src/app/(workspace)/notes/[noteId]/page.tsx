@@ -90,7 +90,7 @@ export default async function NoteDetailPage({ params }: Props) {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FFF0F3] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-4xl space-y-6">
 
         <Link
@@ -266,6 +266,8 @@ export default async function NoteDetailPage({ params }: Props) {
             </ReactMarkdown>
           </article>
         </section>
+
+        <NoteDownload title={note.title} content={note.content} />
 
         <div className="flex justify-end">
           <Link

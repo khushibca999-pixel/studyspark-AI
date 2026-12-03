@@ -1,31 +1,3 @@
-
-/**
- * ============================================================
- * FILE: src/components/dashboard/dashboard-navigation.tsx
- * FEATURE: Application Navigation
- * STATUS: IN PROGRESS
- * ============================================================
- *
- * PURPOSE:
- * Provide shared desktop and mobile navigation.
- *
- * DEVELOPMENT PLAN:
- * [x] Add route-aware active navigation.
- * [x] Remove Flashcards.
- * [x] Apply the burgundy and neutral design system.
- * [x] Provide accessible navigation labels.
- * [ ] Test all destination routes.
- *
- * DEPENDENCIES:
- * - Next.js App Router
- * - lucide-react
- * - globals.css design tokens
- *
- * NEXT TASK:
- * Verify navigation on desktop and mobile.
- * ============================================================
- */
-
 "use client";
 
 import Link from "next/link";
@@ -37,7 +9,8 @@ import {
   FileText,
   NotebookPen,
   BrainCircuit,
-  Settings
+  Settings,
+  RefreshCw,
 } from "lucide-react";
 
 const navigation = [
@@ -46,6 +19,7 @@ const navigation = [
   { name: "Materials", href: "/materials", icon: FileText },
   { name: "Notes", href: "/notes", icon: NotebookPen },
   { name: "AI Explanation", href: "/ai/explain", icon: BrainCircuit },
+  { name: "Revision", href: "/revision", icon: RefreshCw },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 
@@ -92,6 +66,7 @@ const mobileNavigation = [
   { label: "Materials", href: "/materials", icon: FileText },
   { label: "Notes", href: "/notes", icon: NotebookPen },
   { label: "AI Explain", href: "/ai/explain", icon: BrainCircuit },
+  { label: "Revision", href: "/revision", icon: RefreshCw },
   { label: "Settings", href: "/settings", icon: Settings },
 ];
 
@@ -101,7 +76,7 @@ export function MobileNavigation() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-border bg-surface px-1 pb-[env(safe-area-inset-bottom)] pt-2 lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-7 border-t border-border bg-surface px-1 pb-[env(safe-area-inset-bottom)] pt-2 lg:hidden"
     >
       {mobileNavigation.map((item) => {
         const Icon = item.icon;
@@ -112,13 +87,13 @@ export function MobileNavigation() {
             key={item.label}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-2 text-[10px] font-medium transition-colors ${
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg py-2 text-[9px] font-medium transition-colors sm:text-[10px] ${
               isActive
                 ? "text-brand"
                 : "text-text-muted hover:text-brand"
             }`}
           >
-            <Icon size={20} strokeWidth={isActive ? 2.2 : 1.7} />
+            <Icon size={19} strokeWidth={isActive ? 2.2 : 1.7} />
             <span className="truncate">{item.label}</span>
           </Link>
         );

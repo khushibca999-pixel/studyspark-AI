@@ -46,6 +46,7 @@ const confidenceLabels: Record<string, string> = {
   easy: "Easy",
 };
 
+/*
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-IN", {
     day: "numeric",
@@ -54,6 +55,7 @@ function formatDate(date: string) {
     timeZone: "Asia/Kolkata",
   }).format(new Date(date));
 }
+*/
 
 function formatDateTime(date: string) {
   return new Intl.DateTimeFormat("en-IN", {

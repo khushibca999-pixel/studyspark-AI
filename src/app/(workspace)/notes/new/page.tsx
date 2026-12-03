@@ -53,7 +53,7 @@ export default async function NewNotePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FFF0F3] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-3xl space-y-6">
 
         <Link

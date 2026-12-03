@@ -45,7 +45,7 @@ export default async function NotesPage() {
   const hasError = notesError || subjectsError || topicsError;
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#FFF0F3] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-8">
 
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

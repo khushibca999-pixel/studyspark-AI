@@ -61,7 +61,7 @@ export default async function SubjectsPage({ searchParams }: PageProps) {
             href="#create-subject"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
           >
-            <Plus size={18} aria-hidden="true" /> Add subject
+            <Plus size={19} aria-hidden="true" /> Add subject
           </a>
         </header>
 
